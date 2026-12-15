@@ -144,7 +144,9 @@ else {
     const hit = cache && await cache.match(url);
     const res = hit || await fetch(url);
     if (!res.ok) throw new Error(`${url}: ${res.status}`);
-    const total = +res.headers.get("content-length") || 0, reader = res.body.getReader(), parts = [];
+    // A compressed response's length counts compressed bytes (GitHub Pages gzips the model): then keep the estimate.
+    const total = res.headers.get("content-encoding") ? 0 : +res.headers.get("content-length") || 0;
+    const reader = res.body.getReader(), parts = [];
     let got = 0;
     for (;;) {
       const { done, value } = await reader.read();

@@ -5,7 +5,7 @@
 // BRAIN_CACHE the first time a game loads them, and that cache outlives a new VERSION, so an update of the
 // app does not download them again. Its name carries a hash of the two files, the same as BRAIN.cache in
 // engine/brain.js: tests/offline.test.js says what to set when they change.
-const VERSION = "draw-games-ae409e16";
+const VERSION = "draw-games-545a581f";
 const BRAIN_CACHE = "draw-games-brain-95ba4aa0";
 // Everything else the app needs (tests/offline.test.js checks the list). An index.html is listed by its
 // folder, the URL that the links use.
