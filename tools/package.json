@@ -1,0 +1,12 @@
+{
+  "name": "draw-games-tools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-time tools only: the app itself has no build step and no dependencies.",
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "onnxruntime-web": "1.31.1",
+    "playwright": "1.63.0",
+    "sharp": "0.35.6"
+  }
+}
