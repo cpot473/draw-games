@@ -2,6 +2,7 @@
 // puts a test drawing on the paper, guesses, answers, checks the Pokédex and the launcher; then goes offline,
 // reloads and plays again from the caches.
 //   cd tools && node browser.mjs [--headed]    (in the Terminal panel: Chromium can't start in Claude's sandbox)
+//   node browser.mjs --url https://cpot473.github.io/draw-games/    the same against the published site
 // Needs tools/testset/pokemon/Charmander_2.png and Gyarados_3.png (testset.py). Exit 1 on the first failure.
 import { chromium } from "playwright";
 import http from "node:http";
@@ -20,7 +21,8 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 }).listen(0, "127.0.0.1");
 await new Promise(r => server.once("listening", r));
-const base = `http://127.0.0.1:${server.address().port}/`;
+const url = process.argv.indexOf("--url");
+const base = url > 0 ? process.argv[url + 1].replace(/\/?$/, "/") : `http://127.0.0.1:${server.address().port}/`;
 
 const results = [];
 const check = (name, ok, detail = "") => {

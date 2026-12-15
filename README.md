@@ -27,5 +27,5 @@ Like guess-games: no build step, classic scripts, a launcher with one tile per g
   - `uv run --no-project --with mcp python testset.py` makes 96 test drawings on the Mac Studio's image model (not committed).
   - `node accuracy.mjs pokemon` needs at least 60% right first time and 85% in the top three. `--learn` teaches half the drawings
     and tests the rest; `--learn --others` checks that teaching one character does not push up others.
-  - `node browser.mjs` plays the game in Chromium, online and then offline. Run it from a terminal of your own: Claude's sandbox can't start Chromium.
+  - `node browser.mjs` plays the game in Chromium, online and then offline; `--url https://cpot473.github.io/draw-games/` plays the published site. Run it from a terminal of your own: Claude's sandbox can't start Chromium.
 - To add a franchise: a folder in `games/`, a line in `games/index.js`, then `NODE_USE_ENV_PROXY=1 node tools/embed.mjs <game>` and the checks above.
