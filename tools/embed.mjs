@@ -1,5 +1,6 @@
-// Writes games/<game>/embeddings.js: one CLIP text embedding per item, the average over the game's prompts,
-// as base64 signed bytes (engine/brain.js decodeVectors reads it). Run after changing a game's names or prompts:
+// Writes games/<game>/embeddings.js: one CLIP text embedding per item, the average over the game's prompts
+// ({} is the item's name, {look} what it looks like), as base64 signed bytes (engine/brain.js decodeVectors
+// reads it). Run after changing a game's names, looks or prompts:
 //   cd tools && npm install && NODE_USE_ENV_PROXY=1 node embed.mjs pokemon
 // The first run downloads CLIP's text half (254 MB) from Hugging Face into tools/.cache.
 import { AutoTokenizer, CLIPTextModelWithProjection, env } from "@huggingface/transformers";
@@ -22,7 +23,7 @@ async function main(game) {
   const text = await CLIPTextModelWithProjection.from_pretrained(MODEL, { dtype: "fp32" });
   let data = "";
   for (const item of GAME.items) {
-    const words = GAME.prompts.map(p => p.replace("{}", item.say || item.name));
+    const words = GAME.prompts.map(p => p.replace("{}", item.say || item.name).replace("{look}", item.look));
     const { text_embeds } = await text(tok(words, { padding: true, truncation: true }));
     const d = text_embeds.dims[1], sum = new Float32Array(d);
     for (let k = 0; k < words.length; k++) normalise(text_embeds.data.slice(k * d, (k + 1) * d)).forEach((x, j) => { sum[j] += x; });

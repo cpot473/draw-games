@@ -1,0 +1,15 @@
+:root {
+  /* blue sky over green hills */
+  --bg: linear-gradient(180deg, #8fd3ff, #d4f1ff 55%, #9be27a 55.1%, #6cc24a);
+  --ink: #3a2a3a;
+  --title: #ff8fc0; --title-edge: #b0306a;
+  --accent: #e0457b; --accent-shadow: #a82b5a;
+  --bar: linear-gradient(90deg, #ff8fc0, #ffd23f, #6cc24a);
+  /* animal colours, used by chips and Scrapbook cards (dark enough for white text) */
+  --pig:#e0457b; --sheep:#8a94a8; --rabbit:#c0804f; --dog:#8d6249; --pony:#d9822b; --zebra:#4f5d68;
+  --elephant:#6f86a8; --cat:#e09a1f; --fox:#d9552a; --wolf:#6b6b8c; --giraffe:#c4950f; --mole:#6b4f3a;
+  --mouse:#8f8f9c; --bear:#a0522d; --polar-bear:#7fa3b8; --kangaroo:#b97845; --donkey:#7e6f86; --panda:#3f3f4f;
+  --goat:#9a8f6a; --squirrel:#c8632a; --rhino:#7a7f88; --gazelle:#b38a1c; --bull:#a8323f; --hamster:#c98a3c;
+  --potato:#a8803c; --badger:#55565e; --teddy-bear:#9c6b3c; --dinosaur:#3f9a3f; --parrot:#2a9d8f; --fish:#e8731c;
+  --tortoise:#5f8a3a; --spider:#4a3f5c;
+}

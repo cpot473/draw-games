@@ -3,6 +3,8 @@
 // (made by tools/embed.mjs) and theme.css. To add a game, add its folder and one line here, then run the tests.
 const GAMES = [
   "pokemon",
+  "bluey",
+  "peppa",
 ];
 
 if (typeof module !== "undefined") module.exports = { GAMES };
