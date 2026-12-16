@@ -64,6 +64,7 @@ function cardHTML(game, item, entry) {
 }
 
 function startGame(game) {
+  Object.assign(BRAIN.memory, game.memory); // the game's own learning settings, if it has them
   const items = game.items, total = items.length, matcher = createMatcher(items);
   const text = decodeVectors(EMBEDDINGS.data);
   const $ = id => document.getElementById(id);

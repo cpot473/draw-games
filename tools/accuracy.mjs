@@ -21,11 +21,12 @@ const { BRAIN, inkBox, toInput, normalise, decodeVectors, rank, remember } = bra
 
 const args = process.argv.slice(2), game = args.find(a => !a.startsWith("--") && isNaN(a)) || "pokemon";
 const flag = name => { const k = args.indexOf(`--${name}`); return k < 0 ? null : args[k + 1]; };
+const GAME = require(`../games/${game}/data.js`);
+Object.assign(BRAIN.memory, GAME.memory); // the game's own learning settings, as the game uses them
 if (flag("weight")) BRAIN.memory.weight = +flag("weight");
 if (flag("floor")) BRAIN.memory.floor = +flag("floor");
 const learn = args.includes("--learn"), others = args.includes("--others"), same = args.includes("--same");
 
-const GAME = require(`../games/${game}/data.js`);
 const text = decodeVectors(require(`../games/${game}/embeddings.js`).data);
 const names = GAME.items.map(i => i.name);
 const dir = path.join(import.meta.dirname, "testset", game);

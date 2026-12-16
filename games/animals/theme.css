@@ -1,0 +1,10 @@
+:root {
+  /* sky over the savanna */
+  --bg: linear-gradient(180deg, #bfe8ff, #e6f7d4 55%, #c5e08a 55.1%, #8fbf4a);
+  --ink: #3b2a1a;
+  --title: #ffb300; --title-edge: #5d3615;
+  --accent: #8d5524; --accent-shadow: #5d3615;
+  --bar: linear-gradient(90deg, #ffb300, #8fbf4a, #1e88a8);
+  /* group colours, used by chips and Zoo cards (dark enough for white text) */
+  --mammal:#8d5524; --bird:#2f6fbf; --reptile:#2e7d4f; --amphibian:#5a8f29; --fish:#1e7fa0; --invertebrate:#8e44ad;
+}

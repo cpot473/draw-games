@@ -1,0 +1,8 @@
+:root {
+  /* a magic twilight */
+  --bg: linear-gradient(135deg, #e3d4ff, #c9b6ff 50%, #ffd6f5);
+  --ink: #2b1f4b;
+  --title: #c39bff; --title-edge: #4a2c8a;
+  --accent: #6a3fa0; --accent-shadow: #4a2c8a;
+  --bar: linear-gradient(90deg, #6a3fa0, #e05fc4, #ffc93c);
+}

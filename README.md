@@ -1,11 +1,12 @@
 # Guess My Drawing!
 
-Children draw a character, and the game guesses who it is, out loud. It has the 151 Pokémon of Generation 1,
-76 Bluey characters and 84 Peppa Pig characters; more franchises come later, each a list of names. Play it at https://cpot473.github.io/draw-games/.
+Children draw something, and the game guesses what it is, out loud. It has the 151 Pokémon of Generation 1,
+76 Bluey characters, 84 Peppa Pig characters, 125 animals, 68 fruit and vegetables, 46 mythical creatures and the
+flags of 196 countries; more games come later, each a list of names. Play it at https://cpot473.github.io/draw-games/.
 
 The guessing runs on the device: the image half of CLIP (`models/`) in onnxruntime-web (`vendor/ort/`), compared with
-one text embedding per character (`games/<game>/embeddings.js`): its name, and for Bluey and Peppa Pig what it looks like,
-since a name such as Honey or Coco does not say "a beagle" or "a pink poodle". No drawing leaves the device, and after the first visit
+one text embedding per item (`games/<game>/embeddings.js`): its name and, outside Pokémon, what it looks like,
+since a name such as Honey or Coco does not say "a beagle" or "a pink poodle", nor "Wales" a red dragon. No drawing leaves the device, and after the first visit
 (about 73 MB, kept by the browser) it works offline. When the player names a drawing it got wrong, it keeps that
 drawing's embedding and does better at that player's drawings.
 
@@ -25,9 +26,10 @@ Like guess-games: no build step, classic scripts, a launcher with one tile per g
 - `node --test tests/`: data, embeddings, the offline file list and its `VERSION`, and the pure parts of the engine. No dependencies.
   When a cached file changes, it fails with the `VERSION` to set in `sw.js`; when the model or the runtime changes, with the brain cache's new name too.
 - `cd tools && npm install`, then:
-  - `uv run --no-project --with mcp python testset.py` makes 96 test drawings on the Mac Studio's image model (not committed).
-  - `node accuracy.mjs pokemon` needs at least 60% right first time and 85% in the top three. `--learn` teaches half the drawings
-    and tests the rest; `--learn --others` checks that teaching one character does not push up others.
+  - `uv run --no-project --with mcp python testset.py <game> ...` makes 96 test drawings of a game on the Mac Studio's image model (not committed).
+  - `node accuracy.mjs <game>` needs at least 60% right first time and 85% in the top three. `--same` must name every taught drawing,
+    `--learn` teaches half the drawings and tests the rest, and `--learn --others` checks that teaching one character does not
+    push up others (compare with `--weight 0`). A game's `memory` in its `data.js` replaces the engine's learning settings.
     Bluey and Peppa Pig have no test drawings (they would show the shows' characters), so their accuracy is the children's own drawings.
   - `node browser.mjs` plays the game in Chromium, online and then offline; `--url https://cpot473.github.io/draw-games/` plays the published site. Run it from a terminal of your own: Claude's sandbox can't start Chromium.
 - To add a franchise: a folder in `games/`, a line in `games/index.js`, then `NODE_USE_ENV_PROXY=1 node tools/embed.mjs <game>` and the checks above.

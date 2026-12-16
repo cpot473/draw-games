@@ -18,8 +18,9 @@ var BRAIN = {
   // How much the drawings the player taught count: a boost of weight x (likeness - floor)², where likeness compares
   // two drawings with the average drawing taken away (engine/centre.js, blended with the player's own drawings,
   // the shipped one counting as prior drawings). Tuned with tools/accuracy.mjs --learn, --same and --others:
-  // a drawing the player named comes first when shown again, and untaught characters lose nothing.
-  memory: { weight: 0.3, floor: 0.3, perItem: 5, prior: 8 },
+  // a drawing the player named comes first when shown again, and untaught characters lose nothing. A game whose
+  // items look less alike can learn more from a lower floor: its GAME.memory replaces these (the Pokémon do).
+  memory: { weight: 0.5, floor: 0.55, perItem: 5, prior: 8 },
 };
 if (typeof require !== "undefined" && typeof CENTRE === "undefined") var CENTRE = require("./centre.js");
 

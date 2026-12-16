@@ -1,25 +1,26 @@
 """Makes the test drawings for tools/accuracy.mjs, browser.mjs and centre.mjs on the Mac Studio's image model.
 
-    cd tools && uv run --no-project --with mcp python testset.py
+    cd tools && uv run --no-project --with mcp python testset.py [game ...]      (default: pokemon)
 
-Writes tools/testset/pokemon/<Name>_<k>.png: 24 Pokémon in 4 child-like styles (k = 0..3). The images are
-not committed (they show Nintendo's characters), and the image model does not repeat itself exactly, so the
-measured numbers move by a few drawings from one set to the next.
+Writes tools/testset/<game>/<Name>_<k>.png: 24 items of each game in 4 child-like styles (k = 0..3). The images are
+not committed (the Pokémon ones show Nintendo's characters), and the image model does not repeat itself exactly, so
+the measured numbers move by a few drawings from one set to the next. Bluey and Peppa Pig have none: they would
+show the shows' characters.
 """
 import asyncio
 import shutil
+import sys
 from pathlib import Path
 
 from mcp import Client
 
-OUT = Path(__file__).parent / "testset" / "pokemon"
 STYLES = [
     "a simple wobbly crayon drawing by a six-year-old child",
     "a rough felt-tip marker doodle by a young child",
     "a very crude messy scribble drawn with a finger on a tablet by a four-year-old",
     "a crude lopsided drawing in a kids drawing app, flat colours and thick round brush lines, by a five-year-old",
 ]
-LOOKS = {
+POKEMON = {
     "Pikachu": "yellow electric mouse with red cheeks, black-tipped long ears and a lightning-bolt tail",
     "Charmander": "orange lizard standing upright with a flame burning on the tip of its tail",
     "Squirtle": "small blue turtle standing upright with a brown shell and a curly tail",
@@ -47,19 +48,78 @@ LOOKS = {
 }
 
 
-async def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+# The other games: the item's name in the game, and what the image model is asked to draw (in words of its own,
+# not the game's looks, so that a test does not simply read back what CLIP was told).
+FRUITVEG = {k: f"{'an' if k[0] in 'AEIOU' else 'a'} {k.lower()}" for k in [
+    "Apple", "Banana", "Orange", "Strawberry", "Lemon", "Pear", "Watermelon", "Pineapple", "Peach", "Coconut",
+    "Avocado", "Tomato", "Carrot", "Potato", "Broccoli", "Cucumber", "Mushroom", "Onion", "Pumpkin", "Aubergine"]}
+FRUITVEG.update({"Grapes": "a bunch of grapes", "Cherries": "two cherries on a stalk", "Peas": "a pea pod with peas",
+                 "Sweetcorn": "a corn on the cob"})
+ANIMALS = {k: f"a {k.lower()}" for k in [
+    "Lion", "Tiger", "Elephant", "Giraffe", "Zebra", "Monkey", "Kangaroo", "Panda", "Penguin", "Owl", "Flamingo",
+    "Snake", "Crocodile", "Turtle", "Frog", "Shark", "Octopus", "Crab", "Butterfly", "Ladybird", "Snail", "Cow",
+    "Pig", "Rabbit"]}
+MYTHICAL = {
+    "Dragon": "a dragon", "Unicorn": "a unicorn", "Mermaid": "a mermaid", "Phoenix": "a phoenix, a bird made of fire",
+    "Griffin": "a griffin, half lion and half eagle", "Pegasus": "Pegasus, the flying horse",
+    "Centaur": "a centaur, half man and half horse", "Minotaur": "the Minotaur, a man with a bull's head",
+    "Kraken": "the Kraken, a giant sea monster with tentacles", "Yeti": "a yeti in the snowy mountains",
+    "Loch Ness Monster": "the Loch Ness Monster in a lake", "Fairy": "a fairy", "Troll": "a troll",
+    "Cyclops": "a cyclops", "Hydra": "the Hydra, a monster with many snake heads", "Sphinx": "the Sphinx",
+    "Werewolf": "a werewolf", "Ghost": "a ghost", "Cerberus": "Cerberus, the dog with three heads",
+    "Medusa": "Medusa with snakes for hair", "Chinese Dragon": "a Chinese dragon", "Genie": "a genie coming out of a lamp",
+    "Goblin": "a goblin", "Vampire": "a vampire",
+}
+FLAGS = {  # the image model gets many flags wrong from the name alone, so each says what to draw
+    "United Kingdom": "the Union Jack: a red cross and red and white diagonal crosses on blue",
+    "England": "the flag of England: a red cross on white", "Scotland": "the flag of Scotland: a white X-shaped cross on blue",
+    "Wales": "the flag of Wales: a red dragon on a white top half and a green bottom half",
+    "Ireland": "the flag of Ireland: green, white and orange upright stripes",
+    "France": "the flag of France: blue, white and red upright stripes",
+    "Italy": "the flag of Italy: green, white and red upright stripes",
+    "Germany": "the flag of Germany: black, red and gold stripes across",
+    "Spain": "the flag of Spain: red, yellow and red stripes across, the yellow one wide",
+    "Netherlands": "the flag of the Netherlands: red, white and blue stripes across",
+    "Sweden": "the flag of Sweden: a yellow cross on blue",
+    "Greece": "the flag of Greece: blue and white stripes across, with a white cross on blue in the top corner",
+    "Switzerland": "the flag of Switzerland: a white cross on red",
+    "United States": "the flag of the United States: red and white stripes, with white stars on blue in the top corner",
+    "Canada": "the flag of Canada: a red maple leaf on white between two red bands",
+    "Mexico": "the flag of Mexico: green, white and red upright stripes with an eagle in the middle",
+    "Brazil": "the flag of Brazil: a yellow diamond on green with a blue globe in it",
+    "Jamaica": "the flag of Jamaica: a yellow X-shaped cross between green and black triangles",
+    "Japan": "the flag of Japan: a red circle on white", "China": "the flag of China: yellow stars on red",
+    "India": "the flag of India: orange, white and green stripes across with a blue wheel in the middle",
+    "Australia": "the flag of Australia: the Union Jack in the top corner and white stars on dark blue",
+    "South Africa": "the flag of South Africa: a sideways green Y with red, blue, black and yellow",
+    "Turkey": "the flag of Turkey: a white crescent moon and star on red",
+}
+# game: (its items, how to ask for one)
+GAMES = {
+    "pokemon": (POKEMON, "{style} of {name}, the Pokémon: a {look}."),
+    "fruitveg": (FRUITVEG, "{style} of {look}."),
+    "animals": (ANIMALS, "{style} of {look}."),
+    "mythical": (MYTHICAL, "{style} of {look}."),
+    "flags": (FLAGS, "{style} of {look}, a flag on its own filling the paper."),
+}
+
+
+async def main(games: list[str]) -> None:
     async with Client("http://127.0.0.1:8791/mcp") as client:
-        for name, look in LOOKS.items():
-            for k, style in enumerate(STYLES):
-                prompt = (f"{style} of {name}, the Pokémon: a {look}. "
-                          "Plain white paper background, thick uneven lines, simple flat colours, no text.")
-                result = await client.call_tool("generate_image", {"prompt": prompt, "quality": "draft", "width": 512, "height": 512})
-                path = (result.structured_content or {}).get("path")
-                if not path:
-                    raise SystemExit(f"{name} {k}: {result.content}")
-                shutil.copy(path, OUT / f"{name}_{k}.png")
-                print(name, k, flush=True)
+        for game in games:
+            looks, ask = GAMES[game]
+            out = Path(__file__).parent / "testset" / game
+            out.mkdir(parents=True, exist_ok=True)
+            for name, look in looks.items():
+                for k, style in enumerate(STYLES):
+                    prompt = (ask.format(style=style, name=name, look=look) +
+                              " Plain white paper background, thick uneven lines, simple flat colours, no text.")
+                    result = await client.call_tool("generate_image", {"prompt": prompt, "quality": "draft", "width": 512, "height": 512})
+                    path = (result.structured_content or {}).get("path")
+                    if not path:
+                        raise SystemExit(f"{game} {name} {k}: {result.content}")
+                    shutil.copy(path, out / f"{name}_{k}.png")
+                    print(game, name, k, flush=True)
 
 
-asyncio.run(main())
+asyncio.run(main(sys.argv[1:] or ["pokemon"]))

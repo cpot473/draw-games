@@ -5,6 +5,10 @@ const GAMES = [
   "pokemon",
   "bluey",
   "peppa",
+  "animals",
+  "fruitveg",
+  "mythical",
+  "flags",
 ];
 
 if (typeof module !== "undefined") module.exports = { GAMES };

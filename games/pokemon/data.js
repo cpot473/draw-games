@@ -181,6 +181,9 @@ const GAME = {
   tag: p => "#" + String(p.num).padStart(3, "0"),
   chips: p => p.types.map(t => ({ text: t, color: `var(--${t})` })),
   colors: p => [`var(--${p.types[0]})`, `var(--${p.types[p.types.length - 1]})`],
+  // Pokémon look less alike than most games' items, so a taught drawing can lift its own from further away
+  // (tools/accuracy.mjs pokemon --learn: 47/48 against 40/48 with the default; --others loses nothing either way).
+  memory: { weight: 0.3, floor: 0.3 },
 };
 
 if (typeof module !== "undefined") module.exports = GAME;

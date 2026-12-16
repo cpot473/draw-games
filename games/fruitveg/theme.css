@@ -1,0 +1,10 @@
+:root {
+  /* a sunny market stall */
+  --bg: linear-gradient(135deg, #fff3b0, #ffd59e 50%, #b8e986);
+  --ink: #2f3a1f;
+  --title: #ff8a3d; --title-edge: #7a3a12;
+  --accent: #2e8b57; --accent-shadow: #1d5e3a;
+  --bar: linear-gradient(90deg, #e4572e, #ffc93c, #6cc24a);
+  /* used by chips and Basket cards (dark enough for white text) */
+  --fruit:#d9452b; --vegetable:#2e8b57;
+}

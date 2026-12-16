@@ -1,0 +1,10 @@
+:root {
+  /* bunting colours */
+  --bg: linear-gradient(135deg, #dbe8ff, #f7f9ff 50%, #ffe0e0);
+  --ink: #1b2440;
+  --title: #ffffff; --title-edge: #1f3c88;
+  --accent: #1f3c88; --accent-shadow: #142a60;
+  --bar: linear-gradient(90deg, #d62828, #ffc93c, #1f3c88);
+  /* continent colours, used by chips and Flag Book cards (dark enough for white text) */
+  --Africa:#c96a1b; --Asia:#c0392b; --Europe:#1f3c88; --North-America:#2e7d4f; --South-America:#8e44ad; --Oceania:#1e7fa0;
+}
