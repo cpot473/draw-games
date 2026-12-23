@@ -4,9 +4,6 @@ Games and features not built yet. A game is a folder in `games/` (README.md, "To
 
 ## Games
 
-- **Paw Patrol.** The pups, Ryder and the people of Adventure Bay; guess-games has 63 to start from (`games/pawpatrol/data.js`).
-  The pups differ mostly by colour and uniform (Chase blue police, Marshall red fire, Skye pink, Rubble yellow builder…),
-  so each needs a look, as Bluey has.
 - **Minecraft mobs.** guess-games has 77 (`games/minecraftmobs/data.js`). Mobs are blocky and boldly coloured (a green
   Creeper, a black Enderman), which may suit CLIP well; a look should say "blocky" and the colours.
 - From issue #1: Pokémon Gen 2, Marvel.
@@ -18,7 +15,7 @@ Games and features not built yet. A game is a folder in `games/` (README.md, "To
 - **Landmarks**: Eiffel Tower, Big Ben, the pyramids, Statue of Liberty, Tower Bridge, Leaning Tower of Pisa…
 - **Musical instruments** and **sport** (ball games and their kit).
 
-Like Bluey and Peppa Pig, Paw Patrol, Minecraft and Marvel get names and looks only: no artwork, and no
+Like Bluey and Peppa Pig, Minecraft and Marvel get names and looks only: no artwork, and no
 generated test drawings, since those would copy the characters. The other ideas are generic and can have test
 drawings (`tools/testset.py`).
 

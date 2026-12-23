@@ -1,0 +1,10 @@
+:root {
+  /* a pastel dollhouse with a pink floor */
+  --bg: linear-gradient(180deg, #bfeef0, #f3e1ff 55%, #ffb8dc 55.1%, #ff94c8);
+  --ink: #45215c;
+  --title: #ff7cc0; --title-edge: #6a2c91;
+  --accent: #c23b94; --accent-shadow: #8a2468;
+  --bar: linear-gradient(90deg, #ff7cc0, #a66be0, #35c4c4);
+  /* group colours, used by chips and Dollhouse cards (dark enough for white text) */
+  --people:#c9742a; --cats:#c23b94; --dogs:#2f7fc0; --friends:#2a8f86;
+}

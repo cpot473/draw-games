@@ -5,6 +5,8 @@ const GAMES = [
   "pokemon",
   "bluey",
   "peppa",
+  "pawpatrol",
+  "gabby",
   "sprunki",
   "mrmen",
   "animals",

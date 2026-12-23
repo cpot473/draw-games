@@ -1,0 +1,10 @@
+:root {
+  /* blue sky over the bay and its green hills */
+  --bg: linear-gradient(180deg, #7cc4ff, #d9efff 55%, #8fd46a 55.1%, #5fb04a);
+  --ink: #1b2f52;
+  --title: #ffd23f; --title-edge: #c4282d;
+  --accent: #1f5fbf; --accent-shadow: #153f82;
+  --bar: linear-gradient(90deg, #1f5fbf, #d8322f, #ffd23f);
+  /* group colours, used by chips and Pup Pack cards (dark enough for white text) */
+  --pups:#1f6fc4; --crew:#c47a12; --people:#2e8b57; --animals:#8a6a4a; --villains:#7a3fa0;
+}
