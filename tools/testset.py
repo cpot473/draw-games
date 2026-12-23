@@ -4,8 +4,8 @@
 
 Writes tools/testset/<game>/<Name>_<k>.png: 24 items of each game in 4 child-like styles (k = 0..3). The images are
 not committed (the Pokémon ones show Nintendo's characters), and the image model does not repeat itself exactly, so
-the measured numbers move by a few drawings from one set to the next. Bluey and Peppa Pig have none: they would
-show the shows' characters.
+the measured numbers move by a few drawings from one set to the next. Bluey, Peppa Pig, Sprunki and the Mr. Men
+have none: they would copy the characters.
 """
 import asyncio
 import shutil

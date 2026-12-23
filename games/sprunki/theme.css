@@ -1,0 +1,10 @@
+:root {
+  /* a bright music-stage glow */
+  --bg: linear-gradient(135deg, #ffe0b8, #ffc2e0 50%, #c9b8ff);
+  --ink: #2b1b4d;
+  --title: #ffa94d; --title-edge: #5a2d8a;
+  --accent: #7a3fc0; --accent-shadow: #5a2d8a;
+  --bar: linear-gradient(90deg, #ff9f43, #ff6fb1, #7a3fc0);
+  /* sound colours, used by chips and Album cards (dark enough for white text) */
+  --beats:#d9822b; --effects:#2f7fc0; --melodies:#3f8f4f; --vocals:#d6457b;
+}

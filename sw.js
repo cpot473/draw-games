@@ -5,7 +5,7 @@
 // BRAIN_CACHE the first time a game loads them, and that cache outlives a new VERSION, so an update of the
 // app does not download them again. Its name carries a hash of the two files, the same as BRAIN.cache in
 // engine/brain.js: tests/offline.test.js says what to set when they change.
-const VERSION = "draw-games-c59116e4";
+const VERSION = "draw-games-c1cfe250";
 const BRAIN_CACHE = "draw-games-brain-95ba4aa0";
 // Everything else the app needs (tests/offline.test.js checks the list). An index.html is listed by its
 // folder, the URL that the links use.
@@ -18,6 +18,8 @@ const FILES = [
   "games/pokemon/", "games/pokemon/data.js", "games/pokemon/embeddings.js", "games/pokemon/theme.css",
   "games/bluey/", "games/bluey/data.js", "games/bluey/embeddings.js", "games/bluey/theme.css",
   "games/peppa/", "games/peppa/data.js", "games/peppa/embeddings.js", "games/peppa/theme.css",
+  "games/sprunki/", "games/sprunki/data.js", "games/sprunki/embeddings.js", "games/sprunki/theme.css",
+  "games/mrmen/", "games/mrmen/data.js", "games/mrmen/embeddings.js", "games/mrmen/theme.css",
   "games/animals/", "games/animals/data.js", "games/animals/embeddings.js", "games/animals/theme.css",
   "games/fruitveg/", "games/fruitveg/data.js", "games/fruitveg/embeddings.js", "games/fruitveg/theme.css",
   "games/mythical/", "games/mythical/data.js", "games/mythical/embeddings.js", "games/mythical/theme.css",

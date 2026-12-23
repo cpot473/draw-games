@@ -1,0 +1,11 @@
+:root {
+  /* bright book-cover colours */
+  --bg: linear-gradient(180deg, #fff3a6, #ffffff 55%, #cfe9ff);
+  --ink: #1c1c1c;
+  --title: #ffd400; --title-edge: #e8312a;
+  --accent: #1e6fd9; --accent-shadow: #12489a;
+  --bar: linear-gradient(90deg, #e8312a, #ffd400, #1e6fd9);
+  /* the characters' colours, used by chips and Bookshelf cards (dark enough for white text) */
+  --red:#d6322b; --orange:#e0761a; --yellow:#c9980a; --green:#3f9142; --blue:#2f7fd0; --purple:#8045b0;
+  --pink:#de5a94; --brown:#97693f; --white:#8a94a8; --clear:#9aa0a6;
+}
