@@ -1,0 +1,10 @@
+:root {
+  /* a warm concert hall */
+  --bg: linear-gradient(135deg, #ffe3b3, #ffc4b0 50%, #e8b8e0);
+  --ink: #3a1f2b;
+  --title: #ffc93c; --title-edge: #7a1f3d;
+  --accent: #a3294f; --accent-shadow: #751a37;
+  --bar: linear-gradient(90deg, #a3294f, #ffc93c, #3a7fc0);
+  /* family colours, used by chips and Orchestra cards (dark enough for white text) */
+  --strings:#a8521f; --woodwind:#2e7d4f; --brass:#94700c; --percussion:#c0392b; --keyboards:#3b4a8c; --electronic:#7a3fa0;
+}

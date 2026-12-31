@@ -4,19 +4,16 @@ Games and features not built yet. A game is a folder in `games/` (README.md, "To
 
 ## Games
 
-- **Minecraft mobs.** guess-games has 77 (`games/minecraftmobs/data.js`). Mobs are blocky and boldly coloured (a green
-  Creeper, a black Enderman), which may suit CLIP well; a look should say "blocky" and the colours.
 - From issue #1: Pokémon Gen 2, Marvel.
 - **Dinosaurs**: T. rex, Triceratops, Stegosaurus, Diplodocus, Pterodactyl… about 40.
 - **Vehicles**: car, bus, fire engine, tractor, digger, rocket, submarine, hot-air balloon… about 50.
 - **Weather and sky**: sun, cloud, rainbow, snowflake, lightning, moon, stars. Small and easy, for the youngest.
 - **Shapes**: circle, square, triangle, star, heart, diamond, crescent. Also for the youngest.
 - **Food and treats**: pizza, cake, ice cream, burger, sandwich, cupcake…
-- **Landmarks**: Eiffel Tower, Big Ben, the pyramids, Statue of Liberty, Tower Bridge, Leaning Tower of Pisa…
-- **Musical instruments** and **sport** (ball games and their kit).
+- **Sport**: ball games and their kit.
 
-Like Bluey and Peppa Pig, Minecraft and Marvel get names and looks only: no artwork, and no
-generated test drawings, since those would copy the characters. The other ideas are generic and can have test
+Like Bluey and Peppa Pig, Marvel gets names and looks only: no artwork, and no generated test
+drawings, since those would copy the characters. The other ideas are generic and can have test
 drawings (`tools/testset.py`).
 
 ## Features

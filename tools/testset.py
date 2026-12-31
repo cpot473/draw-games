@@ -5,7 +5,7 @@
 Writes tools/testset/<game>/<Name>_<k>.png: 24 items of each game in 4 child-like styles (k = 0..3). The images are
 not committed (the Pokémon ones show Nintendo's characters), and the image model does not repeat itself exactly, so
 the measured numbers move by a few drawings from one set to the next. Bluey, Peppa Pig, Paw Patrol, Gabby's
-Dollhouse, Sprunki and the Mr. Men have none: they would copy the characters.
+Dollhouse, Sprunki, the Mr. Men and the two Minecraft games have none: they would copy the characters.
 """
 import asyncio
 import shutil
@@ -94,6 +94,36 @@ FLAGS = {  # the image model gets many flags wrong from the name alone, so each 
     "South Africa": "the flag of South Africa: a sideways green Y with red, blue, black and yellow",
     "Turkey": "the flag of Turkey: a white crescent moon and star on red",
 }
+LANDMARKS = {
+    "Eiffel Tower": "the Eiffel Tower in Paris", "Big Ben": "Big Ben, the clock tower in London",
+    "Statue of Liberty": "the Statue of Liberty", "Great Wall of China": "the Great Wall of China",
+    "Pyramids of Giza": "the pyramids in Egypt", "Taj Mahal": "the Taj Mahal", "Colosseum": "the Colosseum in Rome",
+    "Stonehenge": "Stonehenge", "Sydney Opera House": "the Sydney Opera House",
+    "Leaning Tower of Pisa": "the Leaning Tower of Pisa", "Tower Bridge": "Tower Bridge in London",
+    "Golden Gate Bridge": "the Golden Gate Bridge", "Mount Rushmore": "Mount Rushmore", "Uluru": "Uluru, the big red rock in Australia",
+    "Mount Fuji": "Mount Fuji", "London Eye": "the London Eye big wheel", "Niagara Falls": "Niagara Falls",
+    "Arc de Triomphe": "the Arc de Triomphe in Paris", "Saint Basil's Cathedral": "Saint Basil's Cathedral in Moscow",
+    "Easter Island": "the Easter Island stone heads", "Parthenon": "the Parthenon in Athens",
+    "Empire State Building": "the Empire State Building", "White House": "the White House in Washington",
+    "Edinburgh Castle": "Edinburgh Castle on its rock",
+}
+INSTRUMENTS = {  # from the name alone the image model drew harmonicas as recorders and trombones as saxophones
+    "Piano": "a grand piano with black and white keys", "Guitar": "a guitar", "Violin": "a violin", "Cello": "a cello",
+    "Drum": "a toy drum with a pair of drumsticks", "Banjo": "a banjo", "Harp": "a harp", "Accordion": "an accordion",
+    "Electric Guitar": "an electric guitar", "Saxophone": "a saxophone", "Trumpet": "a trumpet", "Maracas": "a pair of maracas",
+    "Triangle": "a musical triangle with its beater",
+    "Recorder": "a school recorder, the plain plastic whistle-like pipe with finger holes that children learn on",
+    "Flute": "a silver concert flute lying sideways, a slim straight metal pipe with round keys",
+    "Clarinet": "a clarinet, a straight black pipe with silver keys, not curved at all",
+    "Trombone": "a trombone, a long thin brass loop of tube with a slide and a wide round bell, no buttons",
+    "French Horn": "a French horn, a circle of coiled brass tube with a very wide round bell",
+    "Tuba": "a tuba, a huge fat brass horn with its wide mouth at the top",
+    "Tambourine": "a tambourine, a flat hoop with little metal discs set in the rim, no sticks",
+    "Cymbals": "two crash cymbals, a pair of flat golden brass discs with hand straps, no drums",
+    "Xylophone": "a toy xylophone, coloured bars side by side getting shorter, with two mallets",
+    "Harmonica": "a harmonica, a small flat metal box with a line of square air holes along one edge",
+    "Bagpipes": "Scottish bagpipes, a puffed-up tartan cloth bag with three long pipes standing up from it",
+}
 # game: (its items, how to ask for one)
 GAMES = {
     "pokemon": (POKEMON, "{style} of {name}, the Pokémon: a {look}."),
@@ -101,6 +131,8 @@ GAMES = {
     "animals": (ANIMALS, "{style} of {look}."),
     "mythical": (MYTHICAL, "{style} of {look}."),
     "flags": (FLAGS, "{style} of {look}, a flag on its own filling the paper."),
+    "landmarks": (LANDMARKS, "{style} of {look}."),
+    "instruments": (INSTRUMENTS, "{style} of {look}, a musical instrument on its own."),
 }
 
 

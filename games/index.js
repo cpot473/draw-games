@@ -9,10 +9,14 @@ const GAMES = [
   "gabby",
   "sprunki",
   "mrmen",
+  "minecraftmobs",
+  "minecraftblocks",
   "animals",
   "fruitveg",
   "mythical",
   "flags",
+  "landmarks",
+  "instruments",
 ];
 
 if (typeof module !== "undefined") module.exports = { GAMES };

@@ -1,0 +1,10 @@
+:root {
+  /* a holiday sky over warm sand */
+  --bg: linear-gradient(135deg, #bfe6ff, #fff1cf 50%, #ffcf9e);
+  --ink: #23324a;
+  --title: #ffb84d; --title-edge: #1f4e79;
+  --accent: #1f6fa8; --accent-shadow: #154d76;
+  --bar: linear-gradient(90deg, #1f6fa8, #ffb84d, #d9543a);
+  /* continent colours, used by chips and Travel Album cards (dark enough for white text) */
+  --europe:#2f66b8; --asia:#c0392b; --africa:#a8620f; --north-america:#7a3fa0; --south-america:#2e7d4f; --oceania:#0f7c85;
+}

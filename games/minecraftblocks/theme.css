@@ -1,0 +1,10 @@
+:root {
+  /* grass above, then earth and stone */
+  --bg: linear-gradient(180deg, #8fd05a, #6fae3f 14%, #c79a6b 14.1%, #a87b50 55%, #a3a3a3 55.1%, #868686);
+  --ink: #33241a;
+  --title: #6fe3e1; --title-edge: #1f4f57;
+  --accent: #7a5230; --accent-shadow: #573920;
+  --bar: linear-gradient(90deg, #d9452b, #ffc93c, #4fd0cf);
+  /* kind colours, used by chips and Inventory cards (dark enough for white text) */
+  --natural:#4b8a2f; --stone:#6b6f76; --ore:#1b7f8c; --wood:#8d5a2b; --useful:#b8501f; --nether:#8a2b4a;
+}

@@ -2,8 +2,8 @@
 
 Children draw something, and the game guesses what it is, out loud. It has the 151 Pokémon of Generation 1,
 76 Bluey characters, 84 Peppa Pig characters, 75 Paw Patrol characters, 53 from Gabby's Dollhouse, 19 Sprunki,
-91 Mr. Men and Little Miss characters, 125 animals, 68 fruit and vegetables, 46 mythical creatures and the flags of
-196 countries; more games come later, each a list of names. Play it at https://cpot473.github.io/draw-games/.
+91 Mr. Men and Little Miss characters, 88 Minecraft mobs and 100 Minecraft blocks, 125 animals, 68 fruit and vegetables,
+46 mythical creatures, the flags of 196 countries, 77 famous landmarks and 69 musical instruments; more games come later, each a list of names. Play it at https://cpot473.github.io/draw-games/.
 
 The guessing runs on the device: the image half of CLIP (`models/`) in onnxruntime-web (`vendor/ort/`), compared with
 one text embedding per item (`games/<game>/embeddings.js`): its name and, outside Pokémon, what it looks like,
@@ -31,6 +31,6 @@ Like guess-games: no build step, classic scripts, a launcher with one tile per g
   - `node accuracy.mjs <game>` needs at least 60% right first time and 85% in the top three. `--same` must name every taught drawing,
     `--learn` teaches half the drawings and tests the rest, and `--learn --others` checks that teaching one character does not
     push up others (compare with `--weight 0`). A game's `memory` in its `data.js` replaces the engine's learning settings.
-    Bluey, Peppa Pig, Paw Patrol, Gabby's Dollhouse, Sprunki and the Mr. Men have no test drawings (they would copy the characters), so their accuracy is the children's own drawings.
+    Bluey, Peppa Pig, Paw Patrol, Gabby's Dollhouse, Sprunki, the Mr. Men and Minecraft have no test drawings (they would copy the characters), so their accuracy is the children's own drawings.
   - `node browser.mjs` plays the game in Chromium, online and then offline; `--url https://cpot473.github.io/draw-games/` plays the published site. Run it from a terminal of your own: Claude's sandbox can't start Chromium.
 - To add a franchise: a folder in `games/`, a line in `games/index.js`, then `NODE_USE_ENV_PROXY=1 node tools/embed.mjs <game>` and the checks above.

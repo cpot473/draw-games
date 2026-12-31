@@ -5,7 +5,7 @@
 // BRAIN_CACHE the first time a game loads them, and that cache outlives a new VERSION, so an update of the
 // app does not download them again. Its name carries a hash of the two files, the same as BRAIN.cache in
 // engine/brain.js: tests/offline.test.js says what to set when they change.
-const VERSION = "draw-games-d13ea99c";
+const VERSION = "draw-games-b673665e";
 const BRAIN_CACHE = "draw-games-brain-95ba4aa0";
 // Everything else the app needs (tests/offline.test.js checks the list). An index.html is listed by its
 // folder, the URL that the links use.
@@ -22,10 +22,14 @@ const FILES = [
   "games/gabby/", "games/gabby/data.js", "games/gabby/embeddings.js", "games/gabby/theme.css",
   "games/sprunki/", "games/sprunki/data.js", "games/sprunki/embeddings.js", "games/sprunki/theme.css",
   "games/mrmen/", "games/mrmen/data.js", "games/mrmen/embeddings.js", "games/mrmen/theme.css",
+  "games/minecraftmobs/", "games/minecraftmobs/data.js", "games/minecraftmobs/embeddings.js", "games/minecraftmobs/theme.css",
+  "games/minecraftblocks/", "games/minecraftblocks/data.js", "games/minecraftblocks/embeddings.js", "games/minecraftblocks/theme.css",
   "games/animals/", "games/animals/data.js", "games/animals/embeddings.js", "games/animals/theme.css",
   "games/fruitveg/", "games/fruitveg/data.js", "games/fruitveg/embeddings.js", "games/fruitveg/theme.css",
   "games/mythical/", "games/mythical/data.js", "games/mythical/embeddings.js", "games/mythical/theme.css",
   "games/flags/", "games/flags/data.js", "games/flags/embeddings.js", "games/flags/theme.css",
+  "games/landmarks/", "games/landmarks/data.js", "games/landmarks/embeddings.js", "games/landmarks/theme.css",
+  "games/instruments/", "games/instruments/data.js", "games/instruments/embeddings.js", "games/instruments/theme.css",
 ];
 
 self.addEventListener("install", e => {

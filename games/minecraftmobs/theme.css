@@ -1,0 +1,10 @@
+:root {
+  /* blue sky over a grassy, blocky world */
+  --bg: linear-gradient(180deg, #a9d4ff, #dff1ff 55%, #7cc04f 55.1%, #5a9a38);
+  --ink: #26331c;
+  --title: #7ed957; --title-edge: #2b4a1c;
+  --accent: #3f7f2b; --accent-shadow: #2a5a1b;
+  --bar: linear-gradient(90deg, #7ed957, #ffc93c, #d9452b);
+  /* type colours, used by chips and Mob Book cards (dark enough for white text) */
+  --passive:#3f8f3a; --neutral:#b3701a; --hostile:#c0392b; --boss:#6b3fa0;
+}
